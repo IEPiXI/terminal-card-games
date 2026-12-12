@@ -13,12 +13,17 @@ from menu.base import (
     with_border,
 )
 from menu.confirm_screen import ConfirmScreen
+from menu.highscore_screen import HighscoreGameTab, HighscoreScreen, HighscoreTab
 from menu.main_menu import TCG_BANNER, TCGMenu
-from menu.win_screen import WIN_BANNER, WinScreen
+from menu.win_screen import WIN_BANNER, NamePrompt, WinScreen
 
 __all__ = [
     'BORDER',
     'ConfirmScreen',
+    'HighscoreGameTab',
+    'HighscoreScreen',
+    'HighscoreTab',
+    'NamePrompt',
     'SCREEN_WIDTH',
     'Screen',
     'ScreenItem',

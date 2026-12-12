@@ -32,6 +32,8 @@ def handle_screen_click(screen, x: int, y: int) -> bool:
         if key == 'q':
             screen.quit()
             return True
+        if screen.handle_hint(key):
+            return True
 
         for idx, item in enumerate(screen.items):
             if item.key.lower() == key:

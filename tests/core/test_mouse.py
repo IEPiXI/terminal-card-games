@@ -6,10 +6,10 @@ from prompt_toolkit.mouse_events import MouseButton, MouseEvent, MouseEventType
 
 from core.board import Board
 from core.card import Card, Rank, Suit
-from core.engine import GameEngine, GameSpec
 from core.game import Game
 from core.mouse import BoardMouseController, GridHit, MouseTextControl
 from core.pile import Pile
+from engine import GameEngine, GameSpec
 from menu import ScreenItem, SelectableScreen, TCGMenu
 
 

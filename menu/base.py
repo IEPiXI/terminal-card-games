@@ -180,6 +180,10 @@ class SelectableScreen(Screen):
         if self._on_quit:
             self._on_quit()
 
+    def handle_hint(self, key: str) -> bool:
+        """Hook for screens to handle custom footer hint shortcuts (e.g. 'h' for highscores)."""
+        return False
+
     def handle_mouse(self, mouse_event: MouseEvent) -> bool:
         return handle_menu_mouse(self, mouse_event)
 

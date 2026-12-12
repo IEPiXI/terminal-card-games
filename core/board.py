@@ -74,6 +74,10 @@ class Board:
         """Hook for games to provide live HUD stat items (e.g. [HUDItem('Time', timer), HUDItem('Moves', count)])."""
         return []
 
+    def get_stats(self) -> dict[str, int | float]:
+        """Return raw end-of-game stat values keyed by StatSpec.key."""
+        return {}
+
     def get_header_lines(self) -> list[str]:
         """Render any header lines above the board (empty if no HUD items)."""
         return render_hud(self.get_hud_items(), self.get_width())
