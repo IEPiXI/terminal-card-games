@@ -1,10 +1,17 @@
 from core.game import Game
+from core.highscore import StatSpec
+from core.timer import GameTimer
 from solitaire.board import Board
 from solitaire.mouse import SolitaireMouseController
 
 
 class SolitaireGame(Game):
     """Solitaire terminal card game."""
+
+    stat_specs = (
+        StatSpec('time', 'Time', formatter=GameTimer.format_seconds),
+        StatSpec('moves', 'Moves'),
+    )
 
     def __init__(self):
         super().__init__(Board())

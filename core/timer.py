@@ -51,10 +51,15 @@ class GameTimer:
         end = self.end_time if self.end_time is not None else time.monotonic()
         return max(0, int(end - self.start_time))
 
-    def formatted_time(self) -> str:
-        """Return elapsed time formatted as mm:ss (or hh:mm:ss if >= 1 hour)."""
-        mins, secs = divmod(self.elapsed_seconds, 60)
+    @staticmethod
+    def format_seconds(seconds: int | float) -> str:
+        """Format a duration in seconds as mm:ss (or hh:mm:ss if >= 1 hour)."""
+        mins, secs = divmod(max(0, int(seconds)), 60)
         hrs, mins = divmod(mins, 60)
         if hrs > 0:
             return f'{hrs:02d}:{mins:02d}:{secs:02d}'
         return f'{mins:02d}:{secs:02d}'
+
+    def formatted_time(self) -> str:
+        """Return elapsed time formatted as mm:ss (or hh:mm:ss if >= 1 hour)."""
+        return self.format_seconds(self.elapsed_seconds)

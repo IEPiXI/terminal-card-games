@@ -82,6 +82,10 @@ class Board(BaseBoard):
         """Return live Solitaire stats to display in the HUD."""
         return [HUDItem('Time', self.timer), HUDItem('Moves', self.moves)]
 
+    def get_stats(self) -> dict[str, int | float]:
+        """Return raw Solitaire time (in seconds) and move count for highscores."""
+        return {'time': self.timer.elapsed_seconds, 'moves': self.moves}
+
     def _execute_move(self, from_pile: SolitairePile, to_pile: SolitairePile):
         """Move selected cards, flip newly exposed top card, and restore cursor."""
         from_pile.move_selected_cards_to_pile(to_pile)

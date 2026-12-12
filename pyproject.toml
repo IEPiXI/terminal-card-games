@@ -17,7 +17,7 @@ dependencies = [
 tcg = 'main:main'
 
 [tool.setuptools]
-py-modules = ['main']
+py-modules = ['main', 'engine']
 
 [tool.setuptools.packages.find]
 where = ['.']

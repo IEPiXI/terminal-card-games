@@ -1,4 +1,4 @@
-from core.engine import GameEngine, GameSpec
+from engine import GameEngine, GameSpec
 from solitaire.game import SolitaireGame
 
 GAMES: list[GameSpec] = [

@@ -2,9 +2,9 @@ import unittest
 from unittest.mock import MagicMock
 
 from core.board import Board
-from core.engine import GameEngine, GameSpec, State
 from core.game import Game
 from core.pile import Pile
+from engine import GameEngine, GameSpec, State
 from menu import (
     ConfirmScreen,
     ScreenItem,
