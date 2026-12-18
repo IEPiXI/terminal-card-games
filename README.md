@@ -26,7 +26,7 @@
   <img src="https://img.shields.io/badge/code%20style-ruff-black?style=flat-square" alt="Ruff style">
 </p>
 
-[Games](#games) · [Install](#install) · [Quick start](#quick-start) · [Solitaire Guide](./solitaire/README.md) · [Development](#development)
+[Games](#games) · [Install](#install) · [Quick start](#quick-start) · [Solitaire Guide](./solitaire/README.md) · [Scoundrel Guide](./scoundrel/README.md) · [Development](#development)
 
 </div>
 
@@ -65,6 +65,7 @@ Use the arrow keys or number shortcuts in the launcher menu to select and start 
 ## Games
 
 - **[Solitaire (Klondike)](./solitaire/README.md)** — Classic 7-column Klondike. Check the [Solitaire Guide](./solitaire/README.md) for game controls.
+- **[Scoundrel](./scoundrel/README.md)** — Single-player rogue-like card game by Zach Gage and Kurt Bieg. Check the [Scoundrel Guide](./scoundrel/README.md) for rules and controls.
 
 ## Development
 

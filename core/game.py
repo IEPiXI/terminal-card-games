@@ -36,6 +36,10 @@ class Game:
         """True if the game's win condition is satisfied."""
         return self.board.is_won()
 
+    def is_game_over(self) -> bool:
+        """True if the game has ended (won or lost)."""
+        return self.board.is_game_over()
+
     def restart(self):
         """Reset the board for a new game."""
         self.board.reset()

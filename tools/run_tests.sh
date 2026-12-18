@@ -14,5 +14,5 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     python3 -m pytest "$@"
 else
     echo "Running tests with python3 -m unittest..."
-    python3 -m unittest discover tests "$@"
+    python3 -m unittest discover -s tests -t . "$@"
 fi

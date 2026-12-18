@@ -26,6 +26,10 @@ class Board:
         """Return True if the board satisfies the win condition. Default is False."""
         return False
 
+    def is_game_over(self) -> bool:
+        """Return True if the game has ended (won or lost). Defaults to is_won()."""
+        return self.is_won()
+
     def reset(self):
         """Reset the board to its initial state."""
         self.board = []
@@ -134,3 +138,37 @@ class Board:
         for row in self.board:
             result.extend(self._build_grid(row))
         return result
+
+
+class SelectableBoard(Board):
+    """Board with cursor-hover selection and source-pile (`from_pile`) tracking."""
+
+    from_pile: Pile | None
+
+    def reset(self):
+        """Reset board state and clear any active source-pile selection."""
+        super().reset()
+        self.from_pile = None
+
+    def deselect_from_pile(self):
+        """Clear the chosen source pile and restore cursor highlight."""
+        if self.from_pile is None:
+            return
+        self.from_pile.deselect()
+        self.from_pile = None
+        self.current_pile.select()
+
+    def _on_leave(self, row: int, col: int):
+        pile = self.board[row][col]
+        if self.from_pile != pile:
+            pile.deselect()
+
+    def _on_enter(self, row: int, col: int):
+        self.board[row][col].select()
+
+    def _pile_indicator(self, pile: Pile) -> tuple[str, str | None] | None:
+        is_chosen = self.from_pile == pile
+        if pile.is_selected or is_chosen:
+            color = 'yellow' if (pile.is_selected and is_chosen) else ('red' if is_chosen else None)
+            return (self.INDICATOR, color)
+        return None
