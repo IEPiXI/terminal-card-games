@@ -22,6 +22,8 @@ class Pile:
     def __init__(self, cards: list[Card] | None = None, stretched: bool = False):
         self.cards = cards  # none is intentional: marks a non-interactive spacer
         self.stretched = stretched
+        self.is_selected: bool = False
+        self.selected_cards: list[Card] = []
 
     def __len__(self) -> int:
         """Return the number of cards in the pile."""
@@ -84,6 +86,25 @@ class Pile:
             return top_idx
         return None
 
+    # --- selection state ---
+
+    def select(self):
+        """Mark pile as selected and update highlighted cards."""
+        self.is_selected = True
+        self.reset_selection()
+
+    def deselect(self):
+        """Mark pile as unselected and clear highlighted cards."""
+        self.is_selected = False
+        self.reset_selection()
+
+    def reset_selection(self):
+        """Synchronize selected_cards with selection state (top card by default)."""
+        if self.is_selected and not self.is_empty():
+            self.selected_cards = [self.get_top_card()]
+        else:
+            self.selected_cards = []
+
     # --- card actions ---
 
     def shuffle(self):
@@ -123,7 +144,7 @@ class Pile:
             highlighted_cards: Cards to render with a highlighted red border.
         """
         is_stretched = self.stretched if stretched is None else stretched
-        highlighted = highlighted_cards or []
+        highlighted = self.selected_cards if highlighted_cards is None else highlighted_cards
 
         def _hl(card: Card) -> bool:
             return card in highlighted

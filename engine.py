@@ -226,11 +226,17 @@ class GameEngine:
 
         @self.kb.add('m', filter=is_playing)
         def _(event):
-            self.confirm('Return to the main menu?', self.to_menu)
+            if self.game.is_game_over():
+                self.to_menu()
+            else:
+                self.confirm('Return to the main menu?', self.to_menu)
 
         @self.kb.add('r', filter=is_playing)
         def _(event):
-            self.confirm('Reset the current game?', self._restart_current_game)
+            if self.game.is_game_over():
+                self._restart_current_game()
+            else:
+                self.confirm('Reset the current game?', self._restart_current_game)
 
     def render(self, color: bool = True) -> str:
         """Render active screen depending on state."""

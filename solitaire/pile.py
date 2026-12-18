@@ -14,21 +14,14 @@ class SolitairePile(Pile):
 
     def __init__(self, cards: list[Card] | None = None, stretched: bool = False):
         super().__init__(cards, stretched=stretched)
-        self.is_selected: bool = False
         self.select_count: int = 0
-        self.selected_cards: list[Card] = []
 
     # --- selection state ---
 
-    def select(self):
-        """Mark pile as selected and select top card."""
-        self.is_selected = True
-        self.reset_select_count()
-
-    def deselect(self):
-        """Mark pile as unselected and clear selection."""
-        self.is_selected = False
-        self.reset_select_count()
+    def reset_selection(self):
+        """Reset selection to the top card when selected, otherwise clear it."""
+        super().reset_selection()
+        self.select_count = len(self.selected_cards)
 
     def update_select_count(self, delta: int):
         visible_cards = self.get_visible_cards()
@@ -63,15 +56,6 @@ class SolitairePile(Pile):
 
     def decrease_select_count(self):
         self.update_select_count(-1)
-
-    def reset_select_count(self):
-        """Reset selection: top card if selected, otherwise empty."""
-        if self.is_selected and not self.is_empty():
-            self.select_count = 1
-            self.selected_cards = [self.get_top_card()]
-        else:
-            self.select_count = 0
-            self.selected_cards = []
 
     # --- move validation ---
 
@@ -114,10 +98,4 @@ class SolitairePile(Pile):
         """Move selected cards to another pile and reset selection."""
         for card in self.selected_cards[::-1]:
             self.move_card_to_pile(card, pile, face_up=True)
-        self.reset_select_count()
-
-    # --- rendering ---
-
-    def get_print_string(self, stretched: bool | None = None, **kwargs) -> list[list[str]]:
-        """Delegate to generic Pile rendering, passing selected cards as highlighted."""
-        return super().get_print_string(stretched=stretched, highlighted_cards=self.selected_cards)
+        self.reset_selection()

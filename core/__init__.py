@@ -1,4 +1,4 @@
-from core.board import Board
+from core.board import Board, SelectableBoard
 from core.card import Card, Rank, Suit
 from core.game import Game
 from core.highscore import DEFAULT_HIGHSCORE_PATH, HighscoreEntry, HighscoreStore, StatSpec
@@ -17,6 +17,7 @@ __all__ = [
     'HighscoreStore',
     'Pile',
     'Rank',
+    'SelectableBoard',
     'StatSpec',
     'Suit',
     'format_stat_row',

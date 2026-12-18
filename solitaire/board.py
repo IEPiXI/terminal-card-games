@@ -1,12 +1,11 @@
-from core.board import Board as BaseBoard
+from core.board import SelectableBoard
 from core.card import Card, Rank, Suit
 from core.hud import HUDItem
-from core.pile import Pile
 from core.timer import GameTimer
 from solitaire.pile import SolitairePile
 
 
-class Board(BaseBoard):
+class Board(SelectableBoard):
     """Solitaire board implementation."""
 
     moves: int
@@ -23,7 +22,6 @@ class Board(BaseBoard):
         self.foundations: list[SolitairePile] = [SolitairePile([]) for _ in range(4)]
         self.waste_pile = SolitairePile([])
 
-        self.from_pile: SolitairePile | None = None
         self.moves = 0
         self.timer = GameTimer()
 
@@ -124,13 +122,13 @@ class Board(BaseBoard):
             else:
                 self.stock_pile.move_top_card_to_pile(self.waste_pile, face_up=True)
                 self.moves += 1
-            self.stock_pile.reset_select_count()
+            self.stock_pile.reset_selection()
             return
 
         if to_pile.is_top_card_face_down():
             self.deselect_from_pile()
             to_pile.show_top_card()
-            to_pile.reset_select_count()
+            to_pile.reset_selection()
             self.moves += 1
             return
 
@@ -147,27 +145,3 @@ class Board(BaseBoard):
 
         if self.can_move_to(to_pile):
             self._execute_move(self.from_pile, to_pile)
-
-    # --- navigation & selection hooks ---
-
-    def deselect_from_pile(self):
-        if self.from_pile is None:
-            return
-        self.from_pile.deselect()
-        self.from_pile = None
-        self.current_pile.select()
-
-    def _on_leave(self, row: int, col: int):
-        pile = self.board[row][col]
-        if self.from_pile != pile:
-            pile.deselect()
-
-    def _on_enter(self, row: int, col: int):
-        self.board[row][col].select()
-
-    def _pile_indicator(self, pile: Pile) -> tuple[str, str | None] | None:
-        is_chosen = self.from_pile == pile
-        if pile.is_selected or is_chosen:
-            color = 'yellow' if (pile.is_selected and is_chosen) else ('red' if is_chosen else None)
-            return (self.INDICATOR, color)
-        return None
